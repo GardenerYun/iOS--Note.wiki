@@ -1,19 +1,22 @@
-# iOS 日期处理的相关类
+
 
 
 GitHub: https://github.com/GardenerYun  
+
 Email: gardeneryun@foxmail.com  
+
 简书博客地址: http://www.jianshu.com/users/8489e70e237d/latest_articles  
+
 如有问题或建议请联系我，我会马上解决问题~ (ง •̀_•́)ง**  
 
 
->  **索引**
->  1. [NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。](#1)  
->  2. [NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。](#2)  
->  3. [NSTimeZone - 时区信息。](#3)  
->  4. [NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。](#4)  
->  5. [NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类。](#5) 
->  6. [NSDateFormatter - 由特定的格式，用来在date和String之间转换。](#6)  
+###索引
+  1. [NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。](#1)  
+  2. [NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。](#2)  
+  3. [NSTimeZone - 时区信息。](#3)  
+  4. [NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。](#4)  
+  5. [NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类。](#5) 
+  6. [NSDateFormatter - 由特定的格式，用来在date和String之间转换。](#6)  
 
 
 
