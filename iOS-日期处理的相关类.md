@@ -1,27 +1,26 @@
 
-
-
 GitHub: https://github.com/GardenerYun  
-
 Email: gardeneryun@foxmail.com  
-
 简书博客地址: http://www.jianshu.com/users/8489e70e237d/latest_articles  
-
-如有问题或建议请联系我，我会马上解决问题~ (ง •̀_•́)ง**  
+如有问题或建议请联系我，我会马上解决问题~ (ง •̀_•́)ง  
 
 
 ###索引
-  1. [NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。](#1)  
-  2. [NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。](#2)  
-  3. [NSTimeZone - 时区信息。](#3)  
-  4. [NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。](#4)  
-  5. [NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类。](#5) 
-  6. [NSDateFormatter - 由特定的格式，用来在date和String之间转换。](#6)  
+1. [NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。](#1)  
+2. [NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。](#2)  
+3. [NSTimeZone - 时区信息。](#3)  
+4. [NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。](#4)  
+5. [NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类。](#5) 
+6. [NSDateFormatter - 由特定的格式，用来在date和String之间转换。](#6)  
 
 
 
-**V1.0.0 - 16.06.23第一次更新**   
-项目中日期处理使用的越来越多，自己写的方法不够用了。开始使用[DateTools][1]（据说是最好用的日期处理库）,在研究源码的时候，决定记录下来。我只是重新造轮子。(会陆续更新简单日历的demo、农历处理方法)
+**V1.0.1 - 16.06.24第二次更新 (就是这么快)** 
+[更新：日历的demo、农历处理方法][1] (NSDate+LunarCalendar.h .m) 
+![日历](http://ww4.sinaimg.cn/large/a0a8dcc1gw1f56ahu9rdrj205k09v0t4.jpg) 
+
+**V1.0.0 - 16.06.23第一次更新** 
+项目中日期处理使用的越来越多，自己写的方法不够用了。开始使用[DateTools][2]（据说是最好用的日期处理库）,在研究源码的时候，决定记录下来。我只是重新造轮子。(会陆续更新简单日历的demo、农历处理方法)
 
 
 
@@ -82,7 +81,7 @@ NSLog(@"date %@",date);
 ------------------------------------------------
 date = 1970-01-01 00:01:00 +0000
 ```
-
+---------
 
 **2. NSDate - 日期比较的方法**   
 
@@ -90,18 +89,18 @@ date = 1970-01-01 00:01:00 +0000
 **- (NSDate \*)laterDate:(NSDate \*)anotherDate;**  
 将当前对象与另一个NSDate对象比较，返回较早/较晚的时间点，并以新NSDate对象的形式返回  
 
-
+----------
 
 **- (NSComparisonResult)compare:(NSDate \*)other;**  
 将当前对象与另一个NSDate对象比较，如果相同，返回0(NSOrderedSame)；当前对象时间早于参数时间，返回-1(NSOrderedAscending)；当前对象时间晚于参数时间，返回1(NSOrderedDescending)  
 
-
+-----------
 
 **- (BOOL)isEqualToDate:(NSDate \*)otherDate;**  
 将当前对象与另一个NSDate对象比较，根据是否相同返回BOOL值。  
 
 
-
+----------
 
 
 <h3 id="2">NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。 (个人认为：不常用)</h3> 
@@ -113,12 +112,12 @@ NSLocale与设备的设置有关：
 **1. + (id)systemLocale**    
 根据官方文档。设备默认的本地化信息。当不想用用户设定的本地化信息时，使用systemLocale对象来设置你想要的效果。  
 
-
+----------
 
 **2. + (id)currentLocale**    
 根据官方文档。当前用户设定的本地化信息，即使修改了本地化设定，这个对象也不会改变。currentLocale取得的值可能被缓存在cache中。  
 
-
+----------
 
 **3. + (id)autoupdatingCurrentLocale**  
 根据官方文档。当前用户设定的本地化信息，此对象总是最新的本地化信息。 
@@ -160,7 +159,7 @@ autoupdatingCurrentLocale.localeIdentifie = en_CN
 ```
 > 我用系统为iOS9.3的真机和模拟器测试这三个初始化(单例)方法。**个人得出的结果是**：currentLocale、systemLocale内存地址一样。autoupdatingCurrentLocale指向的貌似是拷贝currentLocale地址的内容新生成的地址。不做特殊处理，使用这三个是没什么区别的。**(建议使用autoupdatingCurrentLocale)**
 
-
+--------------
 
 **4. - (id)initWithLocaleIdentifier:(NSString *)string;**  
 用标示符初始化本地化信息  
@@ -171,7 +170,7 @@ autoupdatingCurrentLocale.localeIdentifie = en_CN
 NSLocale *locale = [[NSLocale alloc] initWithLocaleIdentifier:@”en_US”];
 ```
 
-
+--------------
 
 <h2 id="3"> </h2> 
 ###NSTimeZone - 时区信息。  (个人认为：不常用)  
@@ -180,12 +179,12 @@ NSTimeZone与设备的设置有关：
 **1. + (NSTimeZone \*)systemTimeZone;**     
 设备系统时区，不能代码修改。(大伙的iPhone都是自动默认北京，如在手机‘设置’修改为伦敦，返回伦敦时区)*  
 
-
+----------
 
 **2. + (NSTimeZone \*)localTimeZone;**  
 本地时区，默认与systemTimeZone一致，可用代码修改。  
 
-
+----------
 
 **3. + (NSTimeZone \*)defaultTimeZone;**  
 默认时区，程序中定义的默认时区，默认与默认与systemTimeZone一致，可用代码修改。  
@@ -242,12 +241,12 @@ defaultTimeZone = 0x15fd87910  America/Chicago (GMT-5) offset -18000 (Daylight)
 **1. + (NSCalendar \*)currentCalendar;**  
 为当前用户逻辑的日历。即使修改了系统设置，这个对象也不会改变。currentCalendar取得的值可能被缓存在cache中。  
 
-
+----------
 
 **2. + (NSCalendar \*)autoupdatingCurrentCalendar;**  
 为当前用户逻辑的日历。当每次修改系统日历设定，其实例化的对象也会随之改变。  
 
-
+----------
 
 **3. - (id)initWithCalendarIdentifier:(NSString *)string;**  
 指定标识符创建日历对象。   
@@ -261,7 +260,7 @@ defaultTimeZone = 0x15fd87910  America/Chicago (GMT-5) offset -18000 (Daylight)
 | **NSCalendarIdentifierRepublicOfChina** | **中华民国日历（中国台湾）**|
 
 
-
+----------
 
 **4. 属性 NSUInteger firstWeekday;**  
 设置日历中显示的每周的第一天从星期几开始，比如：1代表星期日开始，2代表星期一开始，3代表星期二开始，以此类推。默认值是1。 (此属性在下文NSDateComponents还有说明)  
@@ -279,7 +278,7 @@ calendar.firstWeekday默认值为1，代表日历显示星期日开始，日历�
 **5. 属性 NSUInteger minimumDaysInFirstWeek;**  
 设置每年及每月第一周必须包含的最少天数，默认为1，即为第一周最少包括1天。  
 
-
+----------
 
 ####历法计算  
 **1. - (NSUInteger)ordinalityOfUnit:(NSCalendarUnit)smaller inUnit:(NSCalendarUnit)larger forDate:(NSDate \*)date;**  
@@ -327,7 +326,7 @@ firstWeekday = 2, count2 = 2  // 以星期一为第一天，2即为星期二
 **2. - (NSRange)rangeOfUnit:(NSCalendarUnit)smaller inUnit:(NSCalendarUnit)larger forDate:(NSDate \*)date;**  
 date对象由一个小的单位在一个大的单位里面的取值范围。  
 
-
+----------
 
 **3. - (BOOL)rangeOfUnit:(NSCalendarUnit)unit startDate:(NSDate * __nullable * __nullable)datep interval:(nullable NSTimeInterval *)tip forDate:(NSDate *)date;**  
 原始时间点根据日历单位计算出开始时间点、秒数差。如果能计算返回YES，不能返回NO。开始时间点跟秒数差通过参数返回。  
@@ -337,7 +336,7 @@ tip - 秒数差，传入秒数的指针地址，通过参数返回。
 date - 原始时间点参数  
 
 
-
+--------------------
 
 <h3 id="5">NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类</h3>  
 
@@ -444,7 +443,7 @@ month差 = 5
 day差 = 7
 ```
 
-
+--------------------
 
 <h2 id="6"> </h2> 
 ###NSDateFormatter - 由特定的格式，用来在date和String之间转换。  
@@ -543,7 +542,7 @@ string2 = 2020-10-01 08:00:00 +0800
     
 
 
-  [1]: https://github.com/MatthewYork/DateTools
-  [2]: http://www.cnblogs.com/wayne23/archive/2013/03/25/2981009.html
+  [1]: https://github.com/GardenerYun/iOS--Note
+  [2]: https://github.com/MatthewYork/DateTools
   [3]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSCalendar_Class/index.html#//apple_ref/doc/constant_group/Calendar_Identifiers
   [4]: https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSCalendar_Class/index.html#//apple_ref/c/tdef/NSCalendarUnit
