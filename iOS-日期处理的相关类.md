@@ -1,3 +1,5 @@
+# iOS 日期处理的相关类 v1.0.1
+
 
 GitHub: https://github.com/GardenerYun  
 Email: gardeneryun@foxmail.com  
@@ -5,19 +7,21 @@ Email: gardeneryun@foxmail.com
 如有问题或建议请联系我，我会马上解决问题~ (ง •̀_•́)ง  
 
 
-###索引
-1. [NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。](#1)  
-2. [NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。](#2)  
-3. [NSTimeZone - 时区信息。](#3)  
-4. [NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。](#4)  
-5. [NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类。](#5) 
-6. [NSDateFormatter - 由特定的格式，用来在date和String之间转换。](#6)  
+>  **索引**
+>  1. [NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。](#chapter1)  
+>  2. [NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。](#chapter2)  
+>  3. [NSTimeZone - 时区信息。](#chapter3)  
+>  4. [NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。](#chapter4)  
+>  5. [NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类。](#chapter5) 
+>  6. [NSDateFormatter - 由特定的格式，用来在date和String之间转换。](#chapter6)  
 
 
 
-**V1.0.1 - 16.06.24第二次更新 (就是这么快)** 
-[更新：日历的demo、农历处理方法][1] (NSDate+LunarCalendar.h .m) 
-![日历](http://ww4.sinaimg.cn/large/a0a8dcc1gw1f56ahu9rdrj205k09v0t4.jpg) 
+
+
+**V1.0.1 - 16.06.24第二次更新 (就是这么快)**   
+[更新：日历的demo、农历处理方法][1] (NSDate+LunarCalendar.h .m)   
+![日历](http://ww4.sinaimg.cn/large/a0a8dcc1gw1f56ahu9rdrj205k09v0t4.jpg)  
 
 **V1.0.0 - 16.06.23第一次更新** 
 项目中日期处理使用的越来越多，自己写的方法不够用了。开始使用[DateTools][2]（据说是最好用的日期处理库）,在研究源码的时候，决定记录下来。我只是重新造轮子。(会陆续更新简单日历的demo、农历处理方法)
@@ -25,8 +29,8 @@ Email: gardeneryun@foxmail.com
 
 
 
-
-<h3 id="1">NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。 (2016-05-31 01:59:22 +0000)</h3> 
+<a name="chapter1"/> 
+<h3 id="chapter1">NSDate - 表示一个绝对的时间点，表示公历的GMT时间(格林威治时间)，独立于任何特定的历法系统或时间区。 (2016-05-31 01:59:22 +0000)</h3> 
 
 
 **1. NSDate - 初始化方法**  
@@ -102,8 +106,8 @@ date = 1970-01-01 00:01:00 +0000
 
 ----------
 
-
-<h3 id="2">NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。 (个人认为：不常用)</h3> 
+<a name="chapter2"/>
+<h3 id="chapter2">NSLoale - 本地化信息，主要体现在"语言"和"区域格式"这两个设置项。 (个人认为：不常用)</h3> 
 
 NSLocale与设备的设置有关：  
 系统的设置 ＞ 通用 ＞ 多语言环境 ＞ 区域格式  
@@ -172,8 +176,8 @@ NSLocale *locale = [[NSLocale alloc] initWithLocaleIdentifier:@”en_US”];
 
 --------------
 
-<h2 id="3"> </h2> 
-###NSTimeZone - 时区信息。  (个人认为：不常用)  
+<a name="chapter3"/>
+<h3 id="chapter3">NSTimeZone - 时区信息。  (个人认为：不常用)  </h3> 
 NSTimeZone与设备的设置有关：  
 系统的设置 ＞ 通用 ＞ 日期与时间 ＞ 时区  
 **1. + (NSTimeZone \*)systemTimeZone;**     
@@ -235,8 +239,8 @@ systemTimeZone = 0x15fd0d310  Asia/Shanghai (GMT+8) offset 28800
 defaultTimeZone = 0x15fd87910  America/Chicago (GMT-5) offset -18000 (Daylight)
 ```
 
-<h2 id="4"> </h2> 
-###NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。  
+<a name="chapter4"/> 
+<h3 id="chapter4">NSCalendar - 日历类，提供日历的信息、大量日期计算的接口。  </h3>  
 #### 创建与常见属性  
 **1. + (NSCalendar \*)currentCalendar;**  
 为当前用户逻辑的日历。即使修改了系统设置，这个对象也不会改变。currentCalendar取得的值可能被缓存在cache中。  
@@ -283,7 +287,9 @@ calendar.firstWeekday默认值为1，代表日历显示星期日开始，日历�
 ####历法计算  
 **1. - (NSUInteger)ordinalityOfUnit:(NSCalendarUnit)smaller inUnit:(NSCalendarUnit)larger forDate:(NSDate \*)date;**  
 date对象由一个小的单位在一个大的单位里面的序数。  
-<span id="NSCalendarUnit">[NSCalendarUnit][4]包含的值有：</span>  
+<a name="NSCalendarUnit"/> 
+[NSCalendarUnit][4]包含的值有： 
+<h3 id="NSCalendarUnit"></h3>   
 
     NSCalendarUnitEra               = 纪元单位,
     NSCalendarUnitYear              = 年单位。值很大。（2016）年
@@ -338,7 +344,8 @@ date - 原始时间点参数
 
 --------------------
 
-<h3 id="5">NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类</h3>  
+<a name="chapter5"/>  
+<h3 id="chapter5">NSDateComponents - 封装date对象关于年月日时秒分、周、季度等信息的类</h3>  
 
 以下属性与[NSCalendarUnit](#NSCalendarUnit)对应  
 
@@ -445,8 +452,9 @@ day差 = 7
 
 --------------------
 
-<h2 id="6"> </h2> 
-###NSDateFormatter - 由特定的格式，用来在date和String之间转换。  
+<a name="chapter6"/>  
+<h3 id="chapter6">NSDateFormatter - 由特定的格式，用来在date和String之间转换。  </h3>   
+
 
 **1. - (NSString \*)stringFromDate:(NSDate \*)date;**  
 **2. - (nullable NSDate \*)dateFromString:(NSString \*)string;**  
@@ -511,7 +519,7 @@ string2 = 2020-10-01 08:00:00 +0800
     Z -- 时区
     表现形式为+0800
     
-    
+
 **不常用的**
 
     
@@ -537,7 +545,7 @@ string2 = 2020-10-01 08:00:00 +0800
     k -- 24小时制，显示为1--24
     假如是午夜00:40，那么k=24:40
     
-    S -- 毫秒
+    S -- 毫秒   
     一般用SSS来显示
     
 
