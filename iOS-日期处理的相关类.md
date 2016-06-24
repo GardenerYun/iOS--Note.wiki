@@ -1,5 +1,3 @@
-# iOS 日期处理的相关类 v1.0.1
-
 
 GitHub: https://github.com/GardenerYun  
 Email: gardeneryun@foxmail.com  
@@ -20,10 +18,13 @@ Email: gardeneryun@foxmail.com
 
 
 **V1.0.1 - 16.06.24第二次更新 (就是这么快)**   
+
 [更新：日历的demo、农历处理方法][1] (NSDate+LunarCalendar.h .m)   
 ![日历](http://ww4.sinaimg.cn/large/a0a8dcc1gw1f56ahu9rdrj205k09v0t4.jpg)  
 
+
 **V1.0.0 - 16.06.23第一次更新** 
+
 项目中日期处理使用的越来越多，自己写的方法不够用了。开始使用[DateTools][2]（据说是最好用的日期处理库）,在研究源码的时候，决定记录下来。我只是重新造轮子。(会陆续更新简单日历的demo、农历处理方法)
 
 
