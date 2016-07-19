@@ -1,4 +1,6 @@
 
+
+
 GitHub: https://github.com/GardenerYun  
 Email: gardeneryun@foxmail.com  
 简书博客地址: http://www.jianshu.com/users/8489e70e237d/latest_articles  
@@ -15,16 +17,14 @@ Email: gardeneryun@foxmail.com
 
 
 
+**V1.1.0 - 16.07.19第三次更新 (公司项目开始开发新功能了... 更新只能放慢进度)**  
+重写NSDate及其方法描述，更全更详细。
 
-
-**V1.0.1 - 16.06.24第二次更新 (就是这么快)**   
-
-[更新：日历的demo、农历处理方法][1] (NSDate+LunarCalendar.h .m)   
+**V1.0.1 - 16.06.24第二次更新 (就是这么快)**     
+[更新：日历的demo、农历处理方法][1] (NSDate+LunarCalendar.h .m)    
 ![日历](http://ww4.sinaimg.cn/large/a0a8dcc1gw1f56ahu9rdrj205k09v0t4.jpg)  
 
-
-**V1.0.0 - 16.06.23第一次更新** 
-
+**V1.0.0 - 16.06.23第一次更新**    
 项目中日期处理使用的越来越多，自己写的方法不够用了。开始使用[DateTools][2]（据说是最好用的日期处理库）,在研究源码的时候，决定记录下来。我只是重新造轮子。(会陆续更新简单日历的demo、农历处理方法)
 
 
@@ -48,8 +48,8 @@ date = 2016-05-31 02:21:22 +0000
 ```
 
 
-**- (id)initWithTimeIntervalSinceNow:(NSTimeInterval)secs;** 
-**+ (id)dateWithTimeIntervalSinceNow:(NSTimeInterval)secs;** 
+**- (id)initWithTimeIntervalSinceNow:(NSTimeInterval)secs;**   
+**+ (id)dateWithTimeIntervalSinceNow:(NSTimeInterval)secs;**   
 以当前时间的偏移秒数来初始化。 
 
 ```
@@ -63,8 +63,8 @@ date = 2016-05-31 02:40:58 +0000
 ```
 
 
-**- (id)initWithTimeIntervalSinceReferenceDate:(NSTimeInterval)ti;**  
-**+ (id)dateWithTimeIntervalSinceReferenceDate:(NSTimeInterval)ti;**   
+**- (id)initWithTimeIntervalSinceReferenceDate:(NSTimeInterval)ti;**   
+**+ (id)dateWithTimeIntervalSinceReferenceDate:(NSTimeInterval)ti;**    
 以2001-01-01 00:00:00 +0000 为时间基准，偏移秒数来初始化。  
 
 ```
@@ -94,16 +94,76 @@ date = 1970-01-01 00:01:00 +0000
 **- (NSDate \*)laterDate:(NSDate \*)anotherDate;**  
 将当前对象与另一个NSDate对象比较，返回较早/较晚的时间点，并以新NSDate对象的形式返回  
 
+```
+NSDate *date1 = [NSDate dateWithTimeIntervalSince1970:60];
+NSDate *date2 = [NSDate dateWithTimeIntervalSince1970:30];
+NSDate *date3 = [NSDate dateWithTimeIntervalSince1970:30];
+    
+NSDate *earlierDate = [date1 earlierDate:date2];
+    
+NSDate *laterDate = [date1 laterDate:date2];
+    
+NSLog(@"earlierDate = %@", earlierDate);
+NSLog(@"laterDate = %@", laterDate);
+
+------------------------------------------------
+earlierDate = 1970-01-01 00:00:30 +0000
+laterDate = 1970-01-01 00:01:00 +0000
+```
+
 ----------
 
 **- (NSComparisonResult)compare:(NSDate \*)other;**  
 将当前对象与另一个NSDate对象比较，如果相同，返回0(NSOrderedSame)；当前对象时间早于参数时间，返回-1(NSOrderedAscending)；当前对象时间晚于参数时间，返回1(NSOrderedDescending)  
+
+```
+NSComparisonResult compResult = [date2 compare:date3];
+    
+NSLog(@"compResult = %ld", compResult);
+
+------------------------------------------------
+compResult = 0
+```
+
 
 -----------
 
 **- (BOOL)isEqualToDate:(NSDate \*)otherDate;**  
 将当前对象与另一个NSDate对象比较，根据是否相同返回BOOL值。  
 
+```
+BOOL isEqual = [date2 isEqualToDate:date3];
+
+NSLog(@"isEqual = %d", isEqual);
+------------------------------------------------
+isEqual = 1
+```
+
+----------
+**3. NSDate - 其他属性和方法**
+
+```
+NSDate.h
+
+// 2001-01-01 00:00:00 到 1970-01-01 00:00:00 的时间间隔
+#define NSTimeIntervalSince1970  978307200.0     
+
+// 当前date对象于当前时间 （[NSDate date]） 的时间间隔
+@property (readonly) NSTimeInterval timeIntervalSinceNow;   
+
+// 当前date对象 与 1970-01-01 00:00:00 的时间间隔  (时间戳)
+@property (readonly) NSTimeInterval timeIntervalSince1970;  
+
+// 当前date对象 与 2001-01-01 00:00:00 的时间间隔
+@property (readonly) NSTimeInterval timeIntervalSinceReferenceDate; 
+
+// 0000-12-30 00:00:00 +0000
++ (NSDate *)distantPast;
+
+// 4001-01-01 00:00:00 +0000
++ (NSDate *)distantFuture;
+
+```
 
 ----------
 
