@@ -48,9 +48,9 @@ iPhone XR | 44pt | **48pt** | 49pt
 iPhone 11 | 44pt | **48pt** | 49pt
 iPhone 11 Pro | 44pt | 44pt | 49pt
 iPhone 11Pro MAX | 44pt | 44pt | 49pt
-iPhone 8 | 20pt | 44pt | 49pt
+iPhone 8 | 44pt | 20pt | 49pt
 iPhone 8 Plus  | 20pt | 44pt | 49pt
-iPhone 5s  | 20pt | 44pt | 49pt
+iPhone 5s  | 44pt | 20pt | 49pt
 
 
 #3、宏定义代码
