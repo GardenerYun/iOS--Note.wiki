@@ -8,17 +8,19 @@ Email: gardeneryun@foxmail.com
 如有问题或建议请联系我，我会马上解决问题~ (ง •̀_•́)ง
 
 
+#  2021-10-26更新;
 
+iPhone 13四种机型与iPhone 12屏幕大小、分辨率、像素密度完全一致。见下表
 
 # 1、适配新iPhone 12 四种机型
   新增四种机型。整理的表格如下：
 
 机型 | 物理分辨率 (pixel) | 逻辑分辨率 (point)  | 像素密度 (PPI) | 缩放因子 (切图规格)
 ----|----|----|----|----
-iPhone 12 | 1170 × 2532 | 390 × 844 | 460 | @3x
-iPhone 12 Pro | 1170 × 2532 | 390 × 844 | 460 | @3x
-iPhone 12 mini | 1125 × 2436 (1080 × 2340) |  375 × 812 | 476 | @3x（2.88x）
-iPhone 12 Pro Max | 1284 × 2778 | 428 × 926 | 458 | @3x
+iPhone 12/13 | 1170 × 2532 | 390 × 844 | 460 | @3x
+iPhone 12/13 Pro | 1170 × 2532 | 390 × 844 | 460 | @3x
+iPhone 12/13 mini | 1125 × 2436 (1080 × 2340) |  375 × 812 | 476 | @3x（2.88x）
+iPhone 12/13 Pro Max | 1284 × 2778 | 428 × 926 | 458 | @3x
 iPhone XR | 828 × 1792 | 414 × 896 | 326 | @2x
 iPhone 11 | 828 × 1792 | 414 × 896 | 326 | @2x
 iPhone 11 Pro | 1125 × 2436 | 375 × 812 | 458 | @3x
@@ -104,6 +106,7 @@ iPhone 5s  | 44pt | 20pt | 49pt
  *          iPhone XS
  *          iPhone 11 Pro
  *          iPhone 12 mini
+ *          iPhone 13 mini
  */
 #define iPhoneX (iPhone && kMaxScreenLength == 812)
  
@@ -117,11 +120,15 @@ iPhone 5s  | 44pt | 20pt | 49pt
 
 /**
  *  屏幕是否是iPhone 12
+ *  屏幕是否是iPhone 12 Pro
+ *  屏幕是否是iPhone 13
+ *  屏幕是否是iPhone 13 Pro
  */
 #define iPhone12 (iPhone && kMaxScreenLength == 844)
 
 /**
  *  屏幕是否是iPhone 12 Pro Max
+ *  屏幕是否是iPhone 13 Pro Max
  */
 #define iPhone12ProMax  (iPhone && kMaxScreenLength == 926)
 
@@ -158,7 +165,7 @@ iPhone 5s  | 44pt | 20pt | 49pt
 #define kSafeAreaHeight \
 ({CGFloat bottom=0.0;\
 if (@available(iOS 11.0, *)) {\
-bottom = [UIApplication sharedApplication].keyWindow.safeAreaInsets.bottom;\
+bottom = [[UIApplication sharedApplication] delegate].window.safeAreaInsets.bottom;\
 } else { \
 bottom=0;\
 }\
